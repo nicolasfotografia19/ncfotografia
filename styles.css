@@ -853,6 +853,82 @@ main {
 .toast.is-visible { opacity: 1; transform: none; pointer-events: auto; }
 .toast svg { width: 20px; height: 20px; flex-shrink: 0; }
 
+/* ---------- 14b. ANTES Y DESPUÉS ---------- */
+.ba-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-7) var(--space-6);
+}
+@media (min-width: 768px) { .ba-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.ba { display: grid; gap: var(--space-4); }
+
+.ba__frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+  isolation: isolate;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ba__img { width: 100%; height: auto; }
+
+/* La foto editada va encima y aparece con un fundido */
+.ba__img--despues {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease);
+}
+
+.ba__tag {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  z-index: 2;
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  background: rgba(12, 12, 13, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text);
+  transition: opacity var(--dur) var(--ease);
+}
+.ba__tag--despues { opacity: 0; }
+
+/* Estado "después": hover con mouse, foco con teclado o toque en celular */
+.ba__frame[aria-pressed="true"] .ba__img--despues,
+.ba__frame:focus-visible .ba__img--despues { opacity: 1; }
+.ba__frame[aria-pressed="true"] .ba__tag--antes,
+.ba__frame:focus-visible .ba__tag--antes { opacity: 0; }
+.ba__frame[aria-pressed="true"] .ba__tag--despues,
+.ba__frame:focus-visible .ba__tag--despues { opacity: 1; }
+@media (hover: hover) {
+  .ba__frame:hover .ba__img--despues { opacity: 1; }
+  .ba__frame:hover .ba__tag--antes { opacity: 0; }
+  .ba__frame:hover .ba__tag--despues { opacity: 1; }
+}
+
+.ba__caption { font-size: var(--fs-small); color: var(--text-2); }
+.ba__caption .label { margin-bottom: var(--space-1); }
+
+/* Texto de ayuda según el dispositivo */
+.ba-hint--touch { display: none; }
+@media (hover: none) {
+  .ba-hint--mouse { display: none; }
+  .ba-hint--touch { display: inline; }
+}
+
 /* ---------- 15. ANIMACIONES ---------- */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(16px); }
@@ -1287,7 +1363,7 @@ img {
 .is-shielded img { filter: blur(28px) brightness(0.4) !important; transition: none !important; }
 
 @media print {
-  img, .tile, .product, .sel-tile, .pmodal, .lightbox, .about__photo { visibility: hidden !important; }
+  img, .tile, .product, .sel-tile, .pmodal, .lightbox, .about__photo, .ba { visibility: hidden !important; }
   body::before {
     content: 'Contenido protegido — © Nicolás Fotografía · ncfotografia.com.ar';
     display: block;

@@ -2,7 +2,7 @@
  * Nicolás Fotografía — Cargador de menú con caché y detección de página activa
  */
 (function () {
-  const CACHE_KEY = 'ncfotografia_menu_html_v7';
+  const CACHE_KEY = 'ncfotografia_menu_html_v8';
 
   // "/contacto.html", "/contacto", "/contacto/" -> "/contacto"
   function normalize(path) {
@@ -61,7 +61,7 @@
     if (cached) { render(cached); return; }
 
     try {
-      const res = await fetch('/menu.html?v=20261116d', { cache: 'no-cache' });
+      const res = await fetch('/menu.html?v=20261210a', { cache: 'no-cache' });
       if (!res.ok) throw new Error('Menú no disponible');
       const html = await res.text();
       try { sessionStorage.setItem(CACHE_KEY, html); } catch (e) {}

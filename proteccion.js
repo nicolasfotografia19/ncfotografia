@@ -6,7 +6,7 @@
 (function () {
   // 1. Sin menú contextual, arrastre ni "guardar imagen" sobre fotos
   document.addEventListener('contextmenu', function (e) {
-    if (e.target.closest('img, .tile, .product, .sel-tile, .lightbox, .pmodal, .about__photo')) e.preventDefault();
+    if (e.target.closest('img, .tile, .product, .sel-tile, .lightbox, .pmodal, .about__photo, .ba')) e.preventDefault();
   });
   document.addEventListener('dragstart', function (e) {
     if (e.target.tagName === 'IMG') e.preventDefault();
