@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nicolás Fotografía - Antes y después: cómo se transforma una foto desde la toma original hasta la edición final. Mar del Plata, Argentina.">
+  <meta name="theme-color" content="#0C0C0D">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <title>Nicolás Fotografía — Antes y después</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=20261210a">
+</head>
+
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div id="menu-contenedor"></div>
+
+  <main class="container">
+
+    <header class="page-head">
+      <span class="eyebrow reveal">Proceso · Edición</span>
+      <h1 class="display reveal reveal--d1">Antes y <em>después.</em></h1>
+      <p class="lead reveal reveal--d2">
+        Así llega cada foto desde la cámara y así queda después de la edición.
+        <span class="ba-hint ba-hint--mouse">Pasá el mouse sobre una foto para ver el resultado final.</span>
+        <span class="ba-hint ba-hint--touch">Tocá una foto para ver el resultado final.</span>
+      </p>
+    </header>
+
+    <!--
+      CÓMO AGREGAR UNA FOTO NUEVA
+      1. Subí las dos versiones a /img/antes-despues/ (por ejemplo 02-antes.jpg y 02-despues.jpg).
+         Las dos tienen que tener el mismo tamaño y encuadre (si recortaste la editada, recortá igual la original).
+      2. Copiá un bloque <figure class="ba">…</figure> de abajo y cambiá:
+         - las rutas de las dos imágenes
+         - width y height (el tamaño real de la foto, para que no salte al cargar)
+         - el texto de los alt y del <figcaption>
+    -->
+    <section class="ba-grid" aria-label="Comparaciones antes y después">
+
+      <figure class="ba reveal reveal--d2">
+        <button type="button" class="ba__frame" aria-pressed="false" aria-label="Mostrar la foto editada">
+          <img class="ba__img ba__img--antes" src="/img/antes-despues/01-antes.jpg" alt="Antes: BMW Serie 3 verde agua derrapando frente a la tribuna, sin editar" width="1080" height="566" loading="lazy" decoding="async">
+          <img class="ba__img ba__img--despues" src="/img/antes-despues/01-despues.jpg" alt="Después: BMW Serie 3 verde agua derrapando frente a la tribuna, editada" width="1080" height="566" loading="lazy" decoding="async">
+          <span class="ba__tag ba__tag--antes" aria-hidden="true">Antes</span>
+          <span class="ba__tag ba__tag--despues" aria-hidden="true">Después</span>
+        </button>
+        <figcaption class="ba__caption">
+          <span class="label">Drift</span>
+          BMW Serie 3 · Kuruma
+        </figcaption>
+      </figure>
+
+      <figure class="ba reveal reveal--d3">
+        <button type="button" class="ba__frame" aria-pressed="false" aria-label="Mostrar la foto editada">
+          <img class="ba__img ba__img--antes" src="/img/antes-despues/06-antes.jpg" alt="Antes: Nissan 180SX blanco en barrido, de costado, sin editar" width="1080" height="566" loading="lazy" decoding="async">
+          <img class="ba__img ba__img--despues" src="/img/antes-despues/06-despues.jpg" alt="Después: Nissan 180SX blanco en barrido, de costado, editada" width="1080" height="566" loading="lazy" decoding="async">
+          <span class="ba__tag ba__tag--antes" aria-hidden="true">Antes</span>
+          <span class="ba__tag ba__tag--despues" aria-hidden="true">Después</span>
+        </button>
+        <figcaption class="ba__caption">
+          <span class="label">Drift</span>
+          Nissan 180SX · Barrido
+        </figcaption>
+      </figure>
+
+      <figure class="ba reveal reveal--d2">
+        <button type="button" class="ba__frame" aria-pressed="false" aria-label="Mostrar la foto editada">
+          <img class="ba__img ba__img--antes" src="/img/antes-despues/02-antes.jpg" alt="Antes: BMW Serie 3 gris derrapando con humo, el piloto saluda por la ventanilla, sin editar" width="1080" height="566" loading="lazy" decoding="async">
+          <img class="ba__img ba__img--despues" src="/img/antes-despues/02-despues.jpg" alt="Después: BMW Serie 3 gris derrapando con humo, el piloto saluda por la ventanilla, editada" width="1080" height="566" loading="lazy" decoding="async">
+          <span class="ba__tag ba__tag--antes" aria-hidden="true">Antes</span>
+          <span class="ba__tag ba__tag--despues" aria-hidden="true">Después</span>
+        </button>
+        <figcaption class="ba__caption">
+          <span class="label">Drift</span>
+          BMW Serie 3 · Barrido
+        </figcaption>
+      </figure>
+
+      <figure class="ba reveal reveal--d3">
+        <button type="button" class="ba__frame" aria-pressed="false" aria-label="Mostrar la foto editada">
+          <img class="ba__img ba__img--antes" src="/img/antes-despues/03-antes.jpg" alt="Antes: Nissan 180SX blanco con el capó abierto, derrapando, sin editar" width="1080" height="566" loading="lazy" decoding="async">
+          <img class="ba__img ba__img--despues" src="/img/antes-despues/03-despues.jpg" alt="Después: Nissan 180SX blanco con el capó abierto, derrapando, editada" width="1080" height="566" loading="lazy" decoding="async">
+          <span class="ba__tag ba__tag--antes" aria-hidden="true">Antes</span>
+          <span class="ba__tag ba__tag--despues" aria-hidden="true">Después</span>
+        </button>
+        <figcaption class="ba__caption">
+          <span class="label">Drift</span>
+          Nissan 180SX
+        </figcaption>
+      </figure>
+
+      <figure class="ba reveal reveal--d2">
+        <button type="button" class="ba__frame" aria-pressed="false" aria-label="Mostrar la foto editada">
+          <img class="ba__img ba__img--antes" src="/img/antes-despues/04-antes.jpg" alt="Antes: BMW E36 rosa con ploteo de colores, derrapando con humo, sin editar" width="1080" height="566" loading="lazy" decoding="async">
+          <img class="ba__img ba__img--despues" src="/img/antes-despues/04-despues.jpg" alt="Después: BMW E36 rosa con ploteo de colores, derrapando con humo, editada" width="1080" height="566" loading="lazy" decoding="async">
+          <span class="ba__tag ba__tag--antes" aria-hidden="true">Antes</span>
+          <span class="ba__tag ba__tag--despues" aria-hidden="true">Después</span>
+        </button>
+        <figcaption class="ba__caption">
+          <span class="label">Drift</span>
+          BMW E36 · Leandro Shinzato
+        </figcaption>
+      </figure>
+
+      <figure class="ba reveal reveal--d3">
+        <button type="button" class="ba__frame" aria-pressed="false" aria-label="Mostrar la foto editada">
+          <img class="ba__img ba__img--antes" src="/img/antes-despues/05-antes.jpg" alt="Antes: Dos autos derrapando en tándem junto a una pila de neumáticos, sin editar" width="1080" height="566" loading="lazy" decoding="async">
+          <img class="ba__img ba__img--despues" src="/img/antes-despues/05-despues.jpg" alt="Después: Dos autos derrapando en tándem junto a una pila de neumáticos, editada" width="1080" height="566" loading="lazy" decoding="async">
+          <span class="ba__tag ba__tag--antes" aria-hidden="true">Antes</span>
+          <span class="ba__tag ba__tag--despues" aria-hidden="true">Después</span>
+        </button>
+        <figcaption class="ba__caption">
+          <span class="label">Drift</span>
+          Tandem · Kuruma vs. Drift
+        </figcaption>
+      </figure>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a href="/index.html" class="brand" aria-label="Inicio">
+          <img src="/logo.svg" alt="" width="26" height="26">
+          <span class="brand__name">Nicolás Fotografía</span>
+        </a>
+        <p>Mar del Plata · Buenos Aires · Coberturas nacionales e internacionales.</p>
+      </div>
+      <nav class="site-footer__links" aria-label="Redes">
+        <a href="https://www.instagram.com/nicolas_calderon_fotografia" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://wa.me/5492236666629" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="mailto:nicolascalderonfotografia@gmail.com">Email</a>
+        <span>© 2026</span>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/fetch-menu.js?v=20261210a"></script>
+  <script src="/proteccion.js?v=20261210a"></script>
+  <script>
+    // En pantallas táctiles no hay "hover": tocar la foto alterna antes / después.
+    // Con mouse, el cambio lo hace el CSS (:hover); el clic también funciona.
+    document.querySelectorAll('.ba__frame').forEach(function (frame) {
+      frame.addEventListener('click', function () {
+        const on = frame.getAttribute('aria-pressed') !== 'true';
+        frame.setAttribute('aria-pressed', String(on));
+        frame.setAttribute('aria-label', on ? 'Mostrar la foto original' : 'Mostrar la foto editada');
+      });
+    });
+  </script>
+</body>
+</html>

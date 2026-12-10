@@ -19,7 +19,8 @@ export default defineConfig({
         tienda: resolve(__dirname, 'tienda.html'),
         track: resolve(__dirname, 'track.html'),
         seleccion: resolve(__dirname, 'seleccion.html'),
-        contacto: resolve(__dirname, 'contacto.html')
+        contacto: resolve(__dirname, 'contacto.html'),
+        antesDespues: resolve(__dirname, 'antes-despues.html')
       }
     }
   }
